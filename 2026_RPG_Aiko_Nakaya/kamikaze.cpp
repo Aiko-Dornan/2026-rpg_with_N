@@ -18,6 +18,7 @@ CKamikaze::CKamikaze(Point p, CMap* _map, CSpawnPoint* _sp)
     map = _map;
     pos = p;
 
+    attack_power = 2;
     HP(1);
 
     spawn = _sp;
@@ -43,6 +44,7 @@ int CKamikaze::Action(const ObjList& base, ObjList& add_base)
         spawn->enemyAlive = false;
 
         // 経験値アイテム生成処理がある場合はここに記述
+        ItemSpawn(pos, map, add_base, 0);
         return 0;
     }
 

@@ -33,6 +33,12 @@
     <Filter Include="ヘッダー ファイル\オブジェクト\enemy">
       <UniqueIdentifier>{2887ba23-a9a4-4eee-b7dd-599ddc4c79a5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\オブジェクト\item">
+      <UniqueIdentifier>{402b3324-dade-49ef-ada2-39f84bb1f3b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\オブジェクト\item">
+      <UniqueIdentifier>{0eb9b717-759f-4dbe-972b-43e4dc9d3152}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="main.h">
@@ -98,12 +104,6 @@
     <ClInclude Include="spawnPoint.h">
       <Filter>ヘッダー ファイル\オブジェクト</Filter>
     </ClInclude>
-    <ClInclude Include="item.h">
-      <Filter>ヘッダー ファイル\オブジェクト</Filter>
-    </ClInclude>
-    <ClInclude Include="expitem.h">
-      <Filter>ヘッダー ファイル\オブジェクト</Filter>
-    </ClInclude>
     <ClInclude Include="enemyBullet.h">
       <Filter>ヘッダー ファイル\オブジェクト\enemy</Filter>
     </ClInclude>
@@ -118,6 +118,15 @@
     </ClInclude>
     <ClInclude Include="OutRangeEnemy.h">
       <Filter>ヘッダー ファイル\オブジェクト\enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="item.h">
+      <Filter>ヘッダー ファイル\オブジェクト\item</Filter>
+    </ClInclude>
+    <ClInclude Include="expitem.h">
+      <Filter>ヘッダー ファイル\オブジェクト\item</Filter>
+    </ClInclude>
+    <ClInclude Include="healitem.h">
+      <Filter>ヘッダー ファイル\オブジェクト\item</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -166,12 +175,6 @@
     <ClCompile Include="spawnPoint.cpp">
       <Filter>ソース ファイル\オブジェクト</Filter>
     </ClCompile>
-    <ClCompile Include="expitem.cpp">
-      <Filter>ソース ファイル\オブジェクト</Filter>
-    </ClCompile>
-    <ClCompile Include="item.cpp">
-      <Filter>ソース ファイル\オブジェクト</Filter>
-    </ClCompile>
     <ClCompile Include="enemyBullet.cpp">
       <Filter>ソース ファイル\オブジェクト\enemy</Filter>
     </ClCompile>
@@ -186,6 +189,15 @@
     </ClCompile>
     <ClCompile Include="OutRangeEnemy.cpp">
       <Filter>ソース ファイル\オブジェクト\enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="expitem.cpp">
+      <Filter>ソース ファイル\オブジェクト\item</Filter>
+    </ClCompile>
+    <ClCompile Include="item.cpp">
+      <Filter>ソース ファイル\オブジェクト\item</Filter>
+    </ClCompile>
+    <ClCompile Include="healitem.cpp">
+      <Filter>ソース ファイル\オブジェクト\item</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

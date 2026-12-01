@@ -2,7 +2,7 @@
 #include"function.h"
 #include <cmath>
 
-CEnemyBullet::CEnemyBullet(Point p, int _dir, CMap* _map)
+CEnemyBullet::CEnemyBullet(Point p, int _dir, CMap* _map,int _attack_power)
 {
     sprite.img = Resource::bow_img;
     sprite.cutX = 0;
@@ -44,6 +44,9 @@ CEnemyBullet::CEnemyBullet(Point p, int _dir, CMap* _map)
     sprite.angle = RADIAN(angle);
     pri = 2;
     ID = (int)ObjID::ENEMYBULLET;
+
+    attack_power = _attack_power;
+
 }
 
 // 弾の行動

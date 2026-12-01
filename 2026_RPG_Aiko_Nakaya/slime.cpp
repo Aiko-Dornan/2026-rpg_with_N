@@ -42,7 +42,8 @@ int CSlime::Action(const ObjList& base, ObjList& add_base)
 	{
 		FLAG = false;
 		spawn->enemyAlive = false;
-		add_base.push_back(make_unique<CItemExp>(pos, map));
+		ItemSpawn(pos, map, add_base, 0);
+		//add_base.push_back(make_unique<CItemExp>(pos, map));
 	}
 
 	// ƒvƒŒƒCƒ„[‚ð’T‚·
@@ -82,6 +83,20 @@ int CSlime::Action(const ObjList& base, ObjList& add_base)
 	pos.x += vec.x;
 	pos.y += vec.y;
 
+	Dir = (dx >= 0.0f)
+		? (int)DIR::RIGHT
+		: (int)DIR::LEFT;
+
+	if (Dir == (int)DIR::LEFT)
+	{
+		sprite.cutY = 32;
+		sprite.LR_reverse_flag = false;
+	}
+	else
+	{
+		sprite.cutY = 32;
+		sprite.LR_reverse_flag = true;
+	}
 
 	return 0;
 }

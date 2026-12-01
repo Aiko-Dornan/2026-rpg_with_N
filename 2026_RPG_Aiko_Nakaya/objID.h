@@ -16,4 +16,9 @@ enum class ObjID {
 enum class ItemNo {
 	EXP,
 	HEART,
+	HEAL,
+	BOMB,
+	NYMPH,
+	LITTLEMONEY,
+	BIGMONEY,
 };

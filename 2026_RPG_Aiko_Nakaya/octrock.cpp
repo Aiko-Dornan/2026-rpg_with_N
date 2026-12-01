@@ -20,6 +20,8 @@ COctrock::COctrock(Point p, CMap* _map, CSpawnPoint* _sp)
     map = _map;
     pos = p;
 
+    attack_power = 1;
+
     HP(2);
     MoveSpeed(10.0f);
 
@@ -161,8 +163,7 @@ void COctrock::MoveToPlayer(
     vec.y = 0.0f;
 }
 
-
-
+//
 void COctrock::MoveToPlayer(
     Point playerPos,
     float playerWidth,
@@ -369,7 +370,7 @@ void COctrock::MoveToPlayer(
 
 
 
-
+//
     void COctrock::MoveToPlayer(Point playerPos)
     {
         // 敵とプレイヤーの中心座標
@@ -428,10 +429,32 @@ void COctrock::MoveToPlayer(
 void COctrock::Attack(ObjList& add_base)
 {
     add_base.push_back(
-        make_unique<CEnemyBullet>(pos, Dir, map)
+        make_unique<CEnemyBullet>(pos, Dir, map, attack_power)
     );
 
     attackTime = 100.0f;
+
+    if (Dir==(int)DIR::DOWN)
+    {
+        sprite.cutY = 0;
+        sprite.UD_reverse_flag = true;
+    }
+    else if (Dir == (int)DIR::UP)
+    {
+        sprite.cutY = 0;
+        sprite.UD_reverse_flag = false;
+    }
+    else if (Dir == (int)DIR::LEFT)
+    {
+        sprite.cutY = 32;
+        sprite.LR_reverse_flag = true;
+    }
+    else
+    {
+        sprite.cutY = 32;
+        sprite.LR_reverse_flag = false;
+    }
+
 }
 
 // 敵の行動
@@ -441,6 +464,12 @@ void COctrock::Attack(ObjList& add_base)
 
 int COctrock::Action(const ObjList& base, ObjList& add_base)
 {
+    //無敵時間
+    if (damageCoolTime > 0)
+    {
+        damageCoolTime--;
+    }
+
     // 攻撃タイマー更新
     if (attackTime > 0.0f)
     {
@@ -516,17 +545,17 @@ int COctrock::Action(const ObjList& base, ObjList& add_base)
     float retreatEndDistance = attackRange + 30.0f;
 
 
-    if ((int)DIR::DOWN)
+    if (Dir == (int)DIR::DOWN)
     {
         sprite.cutY = 0;
         sprite.UD_reverse_flag = true;
     }
-    if ((int)DIR::UP)
+    else if (Dir == (int)DIR::UP)
     {
         sprite.cutY = 0;
         sprite.UD_reverse_flag = false;
     }
-    if ((int)DIR::LEFT)
+    else if (Dir == (int)DIR::LEFT)
     {
         sprite.cutY = 32;
         sprite.LR_reverse_flag = true;
@@ -608,17 +637,17 @@ int COctrock::Action(const ObjList& base, ObjList& add_base)
         );
     }
 
-    if ((int)DIR::DOWN)
+    if (Dir == (int)DIR::DOWN)
     {
         sprite.cutY = 0;
         sprite.UD_reverse_flag = true;
     }
-    if ((int)DIR::UP)
+    else if (Dir == (int)DIR::UP)
     {
         sprite.cutY = 0;
         sprite.UD_reverse_flag = false;
     }
-    if ((int)DIR::LEFT)
+    else if (Dir == (int)DIR::LEFT)
     {
         sprite.cutY = 32;
         sprite.LR_reverse_flag = true;
@@ -628,6 +657,7 @@ int COctrock::Action(const ObjList& base, ObjList& add_base)
         sprite.cutY = 32;
         sprite.LR_reverse_flag = false;
     }
+
     return 0;
 }
 
@@ -872,6 +902,8 @@ void COctrock::Draw()
     Point draw_pos = CameraToScreen(pos, map->camera);
 
     sprite.Draw(draw_pos.x, draw_pos.y);
+
+    DrawFormatString(draw_pos.x + 32, draw_pos.y + 32, 0xffffff, "Dir:%d", Dir);
 }
 
 

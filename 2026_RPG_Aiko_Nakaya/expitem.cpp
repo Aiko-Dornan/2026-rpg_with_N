@@ -48,4 +48,5 @@ void CItemExp::Draw()
 {
 	Point draw_pos = CameraToScreen(pos, map->camera);
 	sprite.Draw(draw_pos.x, draw_pos.y);
+	DrawFormatString(draw_pos.x, draw_pos.y, 0xffffff, "Value:%d", value);
 }

@@ -17,6 +17,9 @@ public:
 	//攻撃中フレーム
 	int att_flame{ 0 };
 
+	//アイテム取得フレーム
+	int getitem_frame{ 0 };
+
 	//経験値
 	int exp{ 0 };
 

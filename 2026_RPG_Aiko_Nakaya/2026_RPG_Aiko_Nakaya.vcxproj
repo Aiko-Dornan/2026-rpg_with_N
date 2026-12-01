@@ -163,6 +163,7 @@
     <ClInclude Include="expitem.h" />
     <ClInclude Include="function.h" />
     <ClInclude Include="game.h" />
+    <ClInclude Include="healitem.h" />
     <ClInclude Include="item.h" />
     <ClInclude Include="kamikaze.h" />
     <ClInclude Include="libID.h" />
@@ -193,6 +194,7 @@
     <ClCompile Include="expitem.cpp" />
     <ClCompile Include="function.cpp" />
     <ClCompile Include="game.cpp" />
+    <ClCompile Include="healitem.cpp" />
     <ClCompile Include="item.cpp" />
     <ClCompile Include="kamikaze.cpp" />
     <ClCompile Include="library_function.cpp" />

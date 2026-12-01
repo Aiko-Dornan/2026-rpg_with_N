@@ -5,7 +5,7 @@
 class CSword : public BaseVector
 {
 public:
-	CSword(Point,int, CMap*);
+	CSword(Point,int, CMap*,int);
 
 	int Action(const ObjList&, ObjList&);
 	void Draw();
@@ -18,5 +18,8 @@ public:
 
 	//剣の長さ
 	int length{ 48 };
+
+	int attack_power{ 1 };
+
 };
 

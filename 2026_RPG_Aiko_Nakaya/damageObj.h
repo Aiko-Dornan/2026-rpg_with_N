@@ -13,6 +13,9 @@ public:
 	void KnockBack(Vector);//ノックバック開始
 	bool UpdateKnockBack();//ノックバック処理
 
+	//攻撃力
+	int attack_power{ 1 };
+
 	//体力
 	int hp{ 0 };
 	int maxhp{ 0 };
@@ -30,6 +33,6 @@ public:
 	//ダメージ処理(ダメージ量、ノックバックベクトル)
 	void Damage(int, Vector);
 
-	
+	void ItemSpawn(Point, CMap* ,ObjList& ,int);//アイテム生成
 
 };

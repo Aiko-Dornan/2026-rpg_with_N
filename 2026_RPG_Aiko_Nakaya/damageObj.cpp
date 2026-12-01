@@ -1,6 +1,10 @@
 ﻿#include"damageObj.h"
 #include"map.h"
 
+#include"expitem.h"
+#include"healitem.h"
+
+
 //ノックバック処理開始
 void CDamageObj::KnockBack(Vector v)
 {
@@ -71,5 +75,37 @@ void CDamageObj::Damage(int dm, Vector v)
 	hp -= dm;
 	KnockBack(v);
 	damageCoolTime = 20;//20フレームはダメージ受けても無敵
+
+}
+
+void CDamageObj::ItemSpawn(Point _pos, CMap* _map, ObjList& add_base,int patern)
+{
+	switch (patern)
+	{
+	case 0:
+		switch (GetRand(3))//雑魚敵
+		{
+		case 0:
+			add_base.push_back(make_unique<CItemExp>(_pos, _map));
+			break;
+		case 1:
+			add_base.push_back(make_unique<CItemHeal>(_pos, _map));
+			break;
+
+		default:
+			break;
+		}
+		break;
+	case 1:
+
+		break;
+	case 2:
+
+		break;
+
+	default:
+		break;
+	}
+
 
 }

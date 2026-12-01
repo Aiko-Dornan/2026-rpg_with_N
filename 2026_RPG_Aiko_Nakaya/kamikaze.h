@@ -15,7 +15,7 @@ private:
     CMap* map = nullptr;
     CSpawnPoint* spawn = nullptr;
     
-    float moveSpeed = 4.0f;
+    float moveSpeed = 2.0f;
 
    
     CDamageObj* target = nullptr;//追尾するターゲット

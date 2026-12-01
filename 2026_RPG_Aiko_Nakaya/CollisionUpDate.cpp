@@ -46,14 +46,14 @@ void CollisionUpDate(ObjList& base) {
 
 			}
 
-			if (a->ID == (int)ObjID::ENEMY && b->ID == (int)ObjID::SWORD)
+			if ((a->ID == (int)ObjID::ENEMY|| a->ID == (int)ObjID::KAMIKAZE) && b->ID == (int)ObjID::SWORD)
 			{
 				//CPlayer* player = dynamic_cast<CPlayer>(a);
 				Enemy_Sword_Collision(a, b);
 
 			}
 
-			if (a->ID == (int)ObjID::ENEMY && b->ID == (int)ObjID::ALLOW)
+			if ((a->ID == (int)ObjID::ENEMY|| a->ID == (int)ObjID::KAMIKAZE) && b->ID == (int)ObjID::ALLOW)
 			{
 				//CPlayer* player = dynamic_cast<CPlayer>(a);
 				Enemy_Allow_Collision(a, b);
@@ -61,12 +61,12 @@ void CollisionUpDate(ObjList& base) {
 			}
 
 			//特攻敵と剣
-			if (a->ID == (int)ObjID::KAMIKAZE && b->ID == (int)ObjID::SWORD)
-			{
-				//CPlayer* player = dynamic_cast<CPlayer>(a);
-				Kamikaze_Sword_Collision(a, b);
+			//if (a->ID == (int)ObjID::KAMIKAZE && b->ID == (int)ObjID::SWORD)
+			//{
+			//	//CPlayer* player = dynamic_cast<CPlayer>(a);
+			//	Kamikaze_Sword_Collision(a, b);
 
-			}
+			//}
 
 			//プレイヤーとアイテム
 			if (a->ID == (int)ObjID::PLAYER && b->ID == (int)ObjID::ITEM)
@@ -87,6 +87,7 @@ void Player_Enemy_Collision(BaseVector* a, BaseVector* b)
 	{
 		//a->FLAG = false;
 		CDamageObj* player = dynamic_cast<CDamageObj*>(a);
+		CDamageObj* enemy = dynamic_cast<CDamageObj*>(b);
 
 		Vector v{
 		a->pos.x - b->pos.x,
@@ -94,7 +95,7 @@ void Player_Enemy_Collision(BaseVector* a, BaseVector* b)
 		};
 		v = Vector_SetLength(v, 15.0f);
 		//player->KnockBack(v);
-		player->Damage(1, v);
+		player->Damage(enemy->attack_power, v);
 
 		
 
@@ -115,7 +116,7 @@ void Player_KAMIKAZE_Collision(BaseVector* a, BaseVector* b)
 		};
 		v = Vector_SetLength(v, 15.0f);
 		//player->KnockBack(v);
-		player->Damage(2, v);
+		player->Damage(enemy->attack_power, v);
 		enemy->Damage(5, v);
 	}
 }
@@ -164,7 +165,7 @@ void Kamikaze_Sword_Collision(BaseVector* a, BaseVector* b)
 		enemy->pos.y - s->pos.y
 		};
 		v = Vector_SetLength(v, 15);
-		enemy->Damage(1, v);
+		enemy->Damage(s->attack_power, v);
 
 	}
 }
@@ -235,7 +236,7 @@ void Enemy_Sword_Collision(BaseVector* a, BaseVector* b)
 		enemy->pos.y - s->pos.y
 		};
 		v = Vector_SetLength(v, 15);
-		enemy->Damage(1,v);
+		enemy->Damage(s->attack_power,v);
 
 	}
 
@@ -258,6 +259,7 @@ void Enemy_Allow_Collision(BaseVector* a, BaseVector* b)
 		v = Vector_SetLength(v, 15.0f);
 		//player->KnockBack(v);
 		enemy->Damage(1, v);
+		b->FLAG = false;
 	}
 
 }
@@ -271,7 +273,7 @@ void Player_Item_Collision(BaseVector* a, BaseVector* b)
 		CItem* item = dynamic_cast<CItem*>(b);
 		//アイテムにゲット処理
 		item->GetItem(a);
-
+		return;
 	}
 
 

@@ -15,6 +15,8 @@ CPlayer::CPlayer(CMap* _map)
 	pos.x = WINDOW_WIDTH / 2;
 	pos.y = WINDOW_HEIGHT / 2 - 32;
 
+	attack_power = 1;
+
 	HP(player_hp);//HP初期化
 
 	//マップ情報
@@ -34,6 +36,12 @@ int CPlayer::Action(const ObjList& base, ObjList& add_base)
 	if (damageCoolTime > 0)
 	{
 		damageCoolTime--;
+	}
+
+	if (getitem_frame > 0)
+	{
+		getitem_frame--;
+		
 	}
 
 	//攻撃中は操作を受け付けない
@@ -152,7 +160,7 @@ int CPlayer::Action(const ObjList& base, ObjList& add_base)
 	//攻撃処理
 	if (Check_TriggerKey(KEY_INPUT_SPACE))
 	{
-		add_base.push_back(make_unique<CSword>(pos, Dir, map));
+		add_base.push_back(make_unique<CSword>(pos, Dir, map,attack_power));
 
 		//攻撃後の硬直フレームを設定
 		att_flame = 13;
@@ -213,6 +221,7 @@ void CPlayer::Draw()
 
 
 	DrawFormatString(draw_pos.x, draw_pos.y, 0xfffff, "HP:%d", hp);
+	DrawFormatString(draw_pos.x+32, draw_pos.y, 0xfffff, "EXP:%d", exp);
 	DrawFormatString(draw_pos.x-32, draw_pos.y-32, 0xfffff, "%lf,%lf", map->camera.x,map->camera.y);
 }
 

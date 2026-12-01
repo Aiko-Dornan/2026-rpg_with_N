@@ -1,7 +1,7 @@
 ﻿#include"sword.h"
 #include"function.h"
 
-CSword::CSword(Point p, int _dir, CMap* _map)
+CSword::CSword(Point p, int _dir, CMap* _map,int _attack_power)
 {
 	sprite.img = Resource::player_img;
 	sprite.cutX = 96;
@@ -39,6 +39,8 @@ CSword::CSword(Point p, int _dir, CMap* _map)
 	pri = 2;
 	ID = (int)ObjID::SWORD;
 	
+	attack_power = _attack_power;
+
 	/*Point draw_pos = CameraToScreen(pos, map->camera);
 
 	map->camera.x = draw_pos.x - WINDOW_WIDTH / 2;
@@ -55,7 +57,7 @@ int CSword::Action(const ObjList& base, ObjList& add_base)
 
 	angle += 15;
 	vec.x = cos(RADIAN(angle)) * sprite.width;
-	vec.y = cos(RADIAN(angle)) * sprite.height;
+	vec.y = sin(RADIAN(angle)) * sprite.height;
 
 	sprite.angle = RADIAN(angle);
 
