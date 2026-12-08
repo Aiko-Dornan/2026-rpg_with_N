@@ -16,6 +16,8 @@ public:
 
 	int value{ -1 };//アイテム関係変数(回復量等)
 
+	bool bIsUse{ false };//そのアイテムを使っているかどうか(ドロップ中かどうか)
+	bool bIsNowUse{ false };//そのアイテムの使用エフェクトが発生しているかどうか。
 };
 
 

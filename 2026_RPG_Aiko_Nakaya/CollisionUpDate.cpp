@@ -60,6 +60,13 @@ void CollisionUpDate(ObjList& base) {
 
 			}
 
+			if ((a->ID == (int)ObjID::ENEMY || a->ID == (int)ObjID::KAMIKAZE) && b->ID == (int)ObjID::ITEM)
+			{
+				//CPlayer* player = dynamic_cast<CPlayer>(a);
+				Enemy_Bomb_Collision(a, b);
+
+			}
+
 			//特攻敵と剣
 			//if (a->ID == (int)ObjID::KAMIKAZE && b->ID == (int)ObjID::SWORD)
 			//{
@@ -271,10 +278,39 @@ void Player_Item_Collision(BaseVector* a, BaseVector* b)
 	{
 		//アイテムオブジェクトにキャスト
 		CItem* item = dynamic_cast<CItem*>(b);
-		//アイテムにゲット処理
-		item->GetItem(a);
+		if (!item->bIsUse)
+		{
+			//アイテムにゲット処理
+			item->GetItem(a);
+		}
 		return;
 	}
 
+
+}
+
+//敵と爆弾
+void Enemy_Bomb_Collision(BaseVector* a, BaseVector* b)
+{
+	CItem* item = dynamic_cast<CItem*>(b);
+	if (item->bIsNowUse&&item->itemNo==ItemNo::BOMB)
+	{
+		if (HitCheck_Box2(a, b))
+		{
+			//a->FLAG = false;
+			CDamageObj* enemy = dynamic_cast<CDamageObj*>(a);
+
+			Vector v{
+			a->pos.x - b->pos.x,
+			a->pos.y - b->pos.y
+			};
+			v = Vector_SetLength(v, 15.0f);
+			//player->KnockBack(v);
+			enemy->Damage(5, v);
+
+		}
+	}
+
+	
 
 }

@@ -28,6 +28,9 @@ void Kamikaze_Sword_Collision(BaseVector*, BaseVector*);
 //プレイヤーとアイテム
 void Player_Item_Collision(BaseVector*, BaseVector*);
 
+//敵と爆弾
+void Enemy_Bomb_Collision(BaseVector*, BaseVector*);
+
 
 
 

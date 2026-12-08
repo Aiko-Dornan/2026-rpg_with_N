@@ -2,6 +2,8 @@
 #include"function.h"
 #include"sword.h"
 #include"allow.h"
+#include"bombitem.h"
+#include"nymphitem.h"
 #include"spawnPoint.h"
 
 CPlayer::CPlayer(CMap* _map)
@@ -16,6 +18,8 @@ CPlayer::CPlayer(CMap* _map)
 	pos.y = WINDOW_HEIGHT / 2 - 32;
 
 	attack_power = 1;
+
+	bomb_count = 999;
 
 	HP(player_hp);//HP初期化
 
@@ -56,8 +60,17 @@ int CPlayer::Action(const ObjList& base, ObjList& add_base)
 	//HPがなくなった場合、オブジェクト削除
 	if (hp <= 0)
 	{
-		DeleteAllEnemy(base);
-		Respawn();
+		if (nymph_count<=0)
+		{
+			DeleteAllEnemy(base);
+			Respawn();
+		}
+		else
+		{
+			add_base.push_back(make_unique<CItemNymph>(pos, map, true));
+
+		}
+		
 		
 		
 	}
@@ -172,6 +185,13 @@ int CPlayer::Action(const ObjList& base, ObjList& add_base)
 		//攻撃後の硬直フレームを設定
 		att_flame = 13;
 	}
+	else if (CheckHitKey(KEY_INPUT_G)&&bomb_count>0)
+	{
+		add_base.push_back(make_unique<CItemBomb>(pos, Dir, map,true));
+
+		//攻撃後の硬直フレームを設定
+		att_flame = 13;
+	}
 
 	return 0;
 
@@ -227,8 +247,13 @@ void CPlayer::Draw()
 
 void CPlayer::Respawn()
 {
-	hp = maxhp;
-	pos = stratPos;
+	if (nymph_count<0)
+	{
+		hp = maxhp;
+		pos = stratPos;
+	}
+	
+	
 }
 
 void CPlayer::DeleteAllEnemy(const ObjList& base)

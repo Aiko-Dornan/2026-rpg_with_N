@@ -3,7 +3,8 @@
 
 #include"expitem.h"
 #include"healitem.h"
-
+#include"heartitem.h"
+#include"bombitem.h"
 
 //ノックバック処理開始
 void CDamageObj::KnockBack(Vector v)
@@ -91,7 +92,12 @@ void CDamageObj::ItemSpawn(Point _pos, CMap* _map, ObjList& add_base,int patern)
 		case 1:
 			add_base.push_back(make_unique<CItemHeal>(_pos, _map));
 			break;
-
+		case 2:
+			add_base.push_back(make_unique<CItemHeart>(_pos, _map));
+			break;
+		case 3:
+			add_base.push_back(make_unique<CItemBomb>(_pos,0, _map,false));
+			break;
 		default:
 			break;
 		}

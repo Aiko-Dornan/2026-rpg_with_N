@@ -25,7 +25,14 @@ public:
 
 	//HP
 	int player_hp{5};
-
+	//爆弾所持数
+	int bomb_count{ 0 };
+	//爆弾最大数
+	int max_bomb{ 5 };
+	//妖精所持数
+	int nymph_count{ 0 };
+	//妖精最大数
+	int max_nymph{ 3 };
 	//敵消去
 	void DeleteAllEnemy(const ObjList&);
 

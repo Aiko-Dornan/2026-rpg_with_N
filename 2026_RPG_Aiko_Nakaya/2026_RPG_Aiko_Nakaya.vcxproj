@@ -155,6 +155,7 @@
   <ItemGroup>
     <ClInclude Include="3D_function.h" />
     <ClInclude Include="allow.h" />
+    <ClInclude Include="bombitem.h" />
     <ClInclude Include="CCamera.h" />
     <ClInclude Include="2D_function.h" />
     <ClInclude Include="CollisionUpdate.h" />
@@ -164,12 +165,14 @@
     <ClInclude Include="function.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="healitem.h" />
+    <ClInclude Include="heartitem.h" />
     <ClInclude Include="item.h" />
     <ClInclude Include="kamikaze.h" />
     <ClInclude Include="libID.h" />
     <ClInclude Include="library_function.h" />
     <ClInclude Include="main.h" />
     <ClInclude Include="map.h" />
+    <ClInclude Include="nymphitem.h" />
     <ClInclude Include="objBase.h" />
     <ClInclude Include="objChar.h" />
     <ClInclude Include="objID.h" />
@@ -186,6 +189,7 @@
   <ItemGroup>
     <ClCompile Include="3D_function.cpp" />
     <ClCompile Include="allow.cpp" />
+    <ClCompile Include="bombitem.cpp" />
     <ClCompile Include="CCamera.cpp" />
     <ClCompile Include="2D_function.cpp" />
     <ClCompile Include="CollisionUpDate.cpp" />
@@ -195,11 +199,13 @@
     <ClCompile Include="function.cpp" />
     <ClCompile Include="game.cpp" />
     <ClCompile Include="healitem.cpp" />
+    <ClCompile Include="heartitem.cpp" />
     <ClCompile Include="item.cpp" />
     <ClCompile Include="kamikaze.cpp" />
     <ClCompile Include="library_function.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="map.cpp" />
+    <ClCompile Include="nymphitem.cpp" />
     <ClCompile Include="octrock.cpp" />
     <ClCompile Include="OutRangeEnemy.cpp" />
     <ClCompile Include="player.cpp" />

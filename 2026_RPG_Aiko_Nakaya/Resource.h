@@ -17,6 +17,8 @@ public:
 
 	static int item_img;
 
+	static int effect_img;
+
 	//リソースの読み込み
 	static void Load();
 	//各リソースの削除処理

@@ -9,6 +9,7 @@ int Resource::octrock_img;
 int Resource::Slime_img;
 int Resource::kamikaze_img;
 int Resource::item_img;
+int Resource::effect_img;
 
 //画像読み込み
 void Resource::Load()
@@ -24,6 +25,8 @@ void Resource::Load()
 	kamikaze_img = LoadGraph("image\\kamikaze.png");
 
 	item_img = LoadGraph("image\\item.png");
+
+	effect_img= LoadGraph("image\\effect.png");
 }
 
 //画像削除

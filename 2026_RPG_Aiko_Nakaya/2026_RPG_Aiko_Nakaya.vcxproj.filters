@@ -128,6 +128,15 @@
     <ClInclude Include="healitem.h">
       <Filter>ヘッダー ファイル\オブジェクト\item</Filter>
     </ClInclude>
+    <ClInclude Include="heartitem.h">
+      <Filter>ヘッダー ファイル\オブジェクト\item</Filter>
+    </ClInclude>
+    <ClInclude Include="bombitem.h">
+      <Filter>ヘッダー ファイル\オブジェクト\item</Filter>
+    </ClInclude>
+    <ClInclude Include="nymphitem.h">
+      <Filter>ヘッダー ファイル\オブジェクト\item</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -197,6 +206,15 @@
       <Filter>ソース ファイル\オブジェクト\item</Filter>
     </ClCompile>
     <ClCompile Include="healitem.cpp">
+      <Filter>ソース ファイル\オブジェクト\item</Filter>
+    </ClCompile>
+    <ClCompile Include="heartitem.cpp">
+      <Filter>ソース ファイル\オブジェクト\item</Filter>
+    </ClCompile>
+    <ClCompile Include="bombitem.cpp">
+      <Filter>ソース ファイル\オブジェクト\item</Filter>
+    </ClCompile>
+    <ClCompile Include="nymphitem.cpp">
       <Filter>ソース ファイル\オブジェクト\item</Filter>
     </ClCompile>
   </ItemGroup>
