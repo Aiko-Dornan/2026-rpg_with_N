@@ -104,6 +104,13 @@ void Player_Enemy_Collision(BaseVector* a, BaseVector* b)
 		//player->KnockBack(v);
 		player->Damage(enemy->attack_power, v);
 
+		if (enemy->EID==(int)EnemyID::KAMIKAZE)
+		{
+			
+			enemy->killedbymyself = true;
+			enemy->Damage(enemy->attack_power, v);
+			
+		}
 		
 
 	}
@@ -192,6 +199,7 @@ void Player_EnemyBullet_Collision(BaseVector* a, BaseVector* b)
 		v = Vector_SetLength(v, 15.0f);
 		//player->KnockBack(v);
 		player->Damage(1, v);
+		b->FLAG = false;
 	}
 }
 

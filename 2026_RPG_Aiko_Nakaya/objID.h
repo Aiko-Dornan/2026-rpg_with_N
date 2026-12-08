@@ -12,6 +12,13 @@ enum class ObjID {
 	ENEMYBULLET,
 };
 
+enum class EnemyID {
+	SLIME,
+	KAMIKAZE,
+	OCTROCK,
+
+};
+
 //アイテムID
 enum class ItemNo {
 	EXP,

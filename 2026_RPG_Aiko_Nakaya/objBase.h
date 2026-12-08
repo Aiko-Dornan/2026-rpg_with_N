@@ -80,6 +80,7 @@ class BaseVector : public Character {
 public:
 	int pri{ 0 };//描画の順番
 	int ID{ -1 };//オブジェクトID
+	int EID{ -1 };//ENEMYID
 	bool FLAG{ true };//オブジェクト存在フラグ
 	bool draw_flag{ true };//オブジェクトの描画フラグ
 	Sprite sprite;//簡易描画クラス

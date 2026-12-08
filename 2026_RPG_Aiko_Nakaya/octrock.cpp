@@ -28,6 +28,7 @@ COctrock::COctrock(Point p, CMap* _map, CSpawnPoint* _sp)
     spawn = _sp;
 
     ID = (int)ObjID::ENEMY;
+    EID = (int)EnemyID::OCTROCK;
     pri = 2;
 }
 

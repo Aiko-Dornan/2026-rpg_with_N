@@ -11,7 +11,9 @@ public:
 	int Action(const ObjList&, ObjList&);
 	void Draw();
 
-	void Resuscitation(BaseVector*);
+	void Resuscitation();
 	
+	float revive_time{ 0.0f };
+	float max_revive_time{ 30.0f };
 
 };

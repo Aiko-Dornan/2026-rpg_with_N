@@ -23,8 +23,8 @@ CKamikaze::CKamikaze(Point p, CMap* _map, CSpawnPoint* _sp)
 
     spawn = _sp;
 
-    ID = (int)ObjID::KAMIKAZE;
-
+    ID = (int)ObjID::ENEMY;
+    EID = (int)EnemyID::KAMIKAZE;
     pri = 2;
 }
 
@@ -44,7 +44,11 @@ int CKamikaze::Action(const ObjList& base, ObjList& add_base)
         spawn->enemyAlive = false;
 
         // 経験値アイテム生成処理がある場合はここに記述
-        ItemSpawn(pos, map, add_base, 0);
+        if (!killedbymyself)
+        {
+            ItemSpawn(pos, map, add_base, 0);
+        }
+        
         return 0;
     }
 

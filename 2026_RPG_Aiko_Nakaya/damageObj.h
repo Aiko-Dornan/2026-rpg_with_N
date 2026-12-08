@@ -30,6 +30,9 @@ public:
 	int move_direction{ 0 };
 
 	int damageCoolTime{ 0 };//無敵時間
+
+	bool killedbymyself{ false };
+
 	//ダメージ処理(ダメージ量、ノックバックベクトル)
 	void Damage(int, Vector);
 

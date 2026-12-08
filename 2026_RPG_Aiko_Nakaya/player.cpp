@@ -20,6 +20,7 @@ CPlayer::CPlayer(CMap* _map)
 	attack_power = 1;
 
 	bomb_count = 999;
+	nymph_count = 3;
 
 	HP(player_hp);//HP初期化
 
@@ -60,15 +61,18 @@ int CPlayer::Action(const ObjList& base, ObjList& add_base)
 	//HPがなくなった場合、オブジェクト削除
 	if (hp <= 0)
 	{
-		if (nymph_count<=0)
+		if (nymph_count>0)
 		{
-			DeleteAllEnemy(base);
-			Respawn();
+			damageCoolTime = 60.0f;
+			
+			nymph_count--;
+			add_base.push_back(make_unique<CItemNymph>(pos, map, true));
+			hp = maxhp;
 		}
 		else
 		{
-			add_base.push_back(make_unique<CItemNymph>(pos, map, true));
-
+			DeleteAllEnemy(base);
+			Respawn();
 		}
 		
 		
@@ -241,18 +245,15 @@ void CPlayer::Draw()
 
 
 	DrawFormatString(draw_pos.x, draw_pos.y, 0xfffff, "HP:%d", hp);
-	DrawFormatString(draw_pos.x+32, draw_pos.y, 0xfffff, "EXP:%d", exp);
+	DrawFormatString(draw_pos.x+32, draw_pos.y, 0xfffff, "count:%d", nymph_count);
 	DrawFormatString(draw_pos.x-32, draw_pos.y-32, 0xfffff, "%lf,%lf", map->camera.x,map->camera.y);
 }
 
 void CPlayer::Respawn()
 {
-	if (nymph_count<0)
-	{
-		hp = maxhp;
-		pos = stratPos;
-	}
 	
+	hp = maxhp;
+	pos = stratPos;
 	
 }
 
