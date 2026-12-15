@@ -25,6 +25,8 @@ public:
 
 	//HP
 	int player_hp{5};
+	//矢所持数
+	int allow_count{ 500 };
 	//爆弾所持数
 	int bomb_count{ 0 };
 	//爆弾最大数

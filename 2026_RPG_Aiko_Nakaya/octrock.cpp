@@ -491,10 +491,13 @@ int COctrock::Action(const ObjList& base, ObjList& add_base)
         if (spawn != nullptr)
         {
             spawn->enemyAlive = false;
+            ItemSpawn(pos, map, add_base, 1);
         }
 
         return 0;
     }
+
+    
 
     // プレイヤーを取得
     CPlayer* player = nullptr;

@@ -182,12 +182,13 @@ int CPlayer::Action(const ObjList& base, ObjList& add_base)
 		//攻撃後の硬直フレームを設定
 		att_flame = 13;
 	}
-	else if (CheckHitKey(KEY_INPUT_F))
+	else if (CheckHitKey(KEY_INPUT_F)&&allow_count>0)
 	{
-		add_base.push_back(make_unique<CAllow>(pos, Dir, map));
+		add_base.push_back(make_unique<CAllow>(pos, Dir, map,true));
 
 		//攻撃後の硬直フレームを設定
 		att_flame = 13;
+		allow_count--;
 	}
 	else if (CheckHitKey(KEY_INPUT_G)&&bomb_count>0)
 	{

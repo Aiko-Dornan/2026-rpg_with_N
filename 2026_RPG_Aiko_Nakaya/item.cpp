@@ -37,6 +37,11 @@ void CItem::GetItem(BaseVector* b)
 			else
 				p->exp += value;
 			break;
+		case ItemNo::ALLOW:
+			
+				p->allow_count += value;
+			
+			break;
 		default:
 			break;
 		}

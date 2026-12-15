@@ -52,6 +52,8 @@ int CKamikaze::Action(const ObjList& base, ObjList& add_base)
         return 0;
     }
 
+  
+
     // ƒvƒŒƒCƒ„[‚ğ’T‚·
     CPlayer* player = nullptr;
 

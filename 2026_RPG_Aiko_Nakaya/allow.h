@@ -1,11 +1,14 @@
 ﻿#pragma once
 #include "objBase.h"
 #include"map.h"
+#include"item.h"
 
-class CAllow : public BaseVector
+class CMap;
+
+class CAllow : public CItem
 {
 public:
-	CAllow(Point, int, CMap*);
+	CAllow(Point, int, CMap*,bool);
 
 	int Action(const ObjList&, ObjList&);
 	void Draw();

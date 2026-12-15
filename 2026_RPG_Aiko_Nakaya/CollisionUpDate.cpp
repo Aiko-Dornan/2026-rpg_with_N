@@ -3,6 +3,7 @@
 #include"player.h"
 #include"sword.h"
 #include"expitem.h"
+#include"allow.h"
 
 //当たり判定関数
 //この関数を使用する場合、baseに登録しているオブジェクトの順番についてソートが必要
@@ -63,7 +64,7 @@ void CollisionUpDate(ObjList& base) {
 			if ((a->ID == (int)ObjID::ENEMY || a->ID == (int)ObjID::KAMIKAZE) && b->ID == (int)ObjID::ITEM)
 			{
 				//CPlayer* player = dynamic_cast<CPlayer>(a);
-				Enemy_Bomb_Collision(a, b);
+				Enemy_Bomb_Allow_Collision(a, b);
 
 			}
 
@@ -266,15 +267,21 @@ void Enemy_Allow_Collision(BaseVector* a, BaseVector* b)
 	{
 		//a->FLAG = false;
 		CDamageObj* enemy = dynamic_cast<CDamageObj*>(a);
+		CItem* allow = dynamic_cast<CItem*>(b);
 
-		Vector v{
+		if (allow->bIsUse)
+		{
+			Vector v{
 		a->pos.x - b->pos.x,
 		a->pos.y - b->pos.y
-		};
-		v = Vector_SetLength(v, 15.0f);
-		//player->KnockBack(v);
-		enemy->Damage(1, v);
-		b->FLAG = false;
+			};
+			v = Vector_SetLength(v, 15.0f);
+			//player->KnockBack(v);
+			enemy->Damage(1, v);
+			b->FLAG = false;
+		}
+
+		
 	}
 
 }
@@ -297,8 +304,8 @@ void Player_Item_Collision(BaseVector* a, BaseVector* b)
 
 }
 
-//敵と爆弾
-void Enemy_Bomb_Collision(BaseVector* a, BaseVector* b)
+//敵と爆弾と弓
+void Enemy_Bomb_Allow_Collision(BaseVector* a, BaseVector* b)
 {
 	CItem* item = dynamic_cast<CItem*>(b);
 	if (item->bIsNowUse&&item->itemNo==ItemNo::BOMB)
@@ -315,6 +322,24 @@ void Enemy_Bomb_Collision(BaseVector* a, BaseVector* b)
 			v = Vector_SetLength(v, 15.0f);
 			//player->KnockBack(v);
 			enemy->Damage(5, v);
+
+		}
+	}
+	else if (item->bIsUse&&item->itemNo==ItemNo::ALLOW)
+	{
+		if (HitCheck_Box2(a, b))
+		{
+			//a->FLAG = false;
+			CDamageObj* enemy = dynamic_cast<CDamageObj*>(a);
+			
+			Vector v{
+			a->pos.x - b->pos.x,
+			a->pos.y - b->pos.y
+			};
+			v = Vector_SetLength(v, 15.0f);
+			//player->KnockBack(v);
+			enemy->Damage(1, v);
+			b->FLAG = false;
 
 		}
 	}

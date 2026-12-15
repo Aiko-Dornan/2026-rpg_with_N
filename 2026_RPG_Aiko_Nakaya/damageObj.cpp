@@ -6,6 +6,7 @@
 #include"heartitem.h"
 #include"bombitem.h"
 #include"nymphitem.h"
+#include"allow.h"
 
 //ノックバック処理開始
 void CDamageObj::KnockBack(Vector v)
@@ -85,7 +86,7 @@ void CDamageObj::ItemSpawn(Point _pos, CMap* _map, ObjList& add_base,int patern)
 	switch (patern)
 	{
 	case 0:
-		switch (GetRand(3))//雑魚敵
+		switch (GetRand(4))//雑魚敵
 		{
 		case 0:
 			add_base.push_back(make_unique<CItemExp>(_pos, _map));
@@ -107,7 +108,15 @@ void CDamageObj::ItemSpawn(Point _pos, CMap* _map, ObjList& add_base,int patern)
 		}
 		break;
 	case 1:
+		switch (GetRand(0))
+		{
+		case 0:
+			add_base.push_back(make_unique<CAllow>(_pos, 0, _map, false));
+			break;
 
+		default:
+			break;
+		}
 		break;
 	case 2:
 

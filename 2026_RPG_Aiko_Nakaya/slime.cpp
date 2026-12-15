@@ -47,6 +47,8 @@ int CSlime::Action(const ObjList& base, ObjList& add_base)
 		//add_base.push_back(make_unique<CItemExp>(pos, map));
 	}
 
+	
+
 	// ƒvƒŒƒCƒ„[‚ğ’T‚·
 	CPlayer* player = nullptr;
 

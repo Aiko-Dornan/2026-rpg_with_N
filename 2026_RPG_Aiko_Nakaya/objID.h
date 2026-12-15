@@ -28,4 +28,5 @@ enum class ItemNo {
 	NYMPH,
 	LITTLEMONEY,
 	BIGMONEY,
+	ALLOW,
 };

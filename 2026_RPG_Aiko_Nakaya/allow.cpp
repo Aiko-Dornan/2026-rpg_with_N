@@ -1,87 +1,90 @@
 ﻿#include"allow.h"
 #include"function.h"
 
-CAllow::CAllow(Point p, int _dir, CMap* _map)
+
+
+CAllow::CAllow(Point p, int _dir, CMap* _map,bool _bIsUse)
 {
 	sprite.img = Resource::bow_img;
 	sprite.cutX = 0;
 	sprite.cutY = 8;
-	sprite.width = 32;
-	sprite.height = 16;
+	sprite.width =ImgWidth= 32;
+	sprite.height =ImgHeight= 16;
 
 	pos = p;
 	Dir = _dir;
 	//マップ情報
 	map = _map;
 
-	//剣の向き
-	//if (Dir == (int)DIR::UP)
-	//{
-	//	angle = start_angle = 180;//上
-	//}
-	//else if (Dir == (int)DIR::DOWN)
-	//{
-	//	angle = start_angle = 0;//下
-	//}
-	//else if (Dir >= (int)DIR::LEFT_DOWN && Dir <= (int)DIR::LEFT_UP)
-	//{
-	//	angle = start_angle = -270;//左
-	//}
-	//else
-	//{
-	//	angle = start_angle = 270;//右
+	bIsUse = _bIsUse;
 
-	//}
-
-	// 移動ベクトルを初期化
-	vec.x = 0.0f;
-	vec.y = 0.0f;
-
-	// 上下左右の4方向
-	switch (Dir)
+	if (!bIsUse)
 	{
-	case (int)DIR::UP:
-		vec.y = -5.0f;
-		angle = 270;
-		break;
+		//生成時にランダムな方向へ飛び出すように移動ベクトルを設定
+		vec.x = Range_Random_NumberF(-8, 8);
+		vec.y = Range_Random_NumberF(-8, 8);
+	}
+	else
+	{
+		// 移動ベクトルを初期化
+		vec.x = 0.0f;
+		vec.y = 0.0f;
 
-	case (int)DIR::DOWN:
-		vec.y = 5.0f;
-		angle = 90;
-		break;
+		// 上下左右の4方向
+		switch (Dir)
+		{
+		case (int)DIR::UP:
+			vec.y = -5.0f;
+			angle = 270;
+			break;
 
-	case (int)DIR::LEFT:
-		vec.x = -5.0f;
-		sprite.LR_reverse_flag = true;
-		break;
+		case (int)DIR::DOWN:
+			vec.y = 5.0f;
+			angle = 90;
+			break;
 
-	case (int)DIR::RIGHT:
-		vec.x = 5.0f;
-		sprite.LR_reverse_flag = false;
-		break;
+		case (int)DIR::LEFT:
+			vec.x = -5.0f;
+			sprite.LR_reverse_flag = true;
+			break;
+
+		case (int)DIR::RIGHT:
+			vec.x = 5.0f;
+			sprite.LR_reverse_flag = false;
+			break;
+		}
 	}
 
 	pri = 2;
-	ID = (int)ObjID::ALLOW;
+	ID = (int)ObjID::ITEM;
 
 	sprite.angle = RADIAN(angle);
-	/*Point draw_pos = CameraToScreen(pos, map->camera);
 
-	map->camera.x = draw_pos.x - WINDOW_WIDTH / 2;
-	map->camera.y = draw_pos.y - WINDOW_HEIGHT / 2;*/
-
+	//取得時の効果量(経験値)
+	value = 5;
+	//アイテムの種類設定
+	itemNo = ItemNo::ALLOW;
+	
 }
 
 int CAllow::Action(const ObjList& base, ObjList& add_base)
 {
-	/*Point draw_pos = CameraToScreen(pos, map->camera);
-
-	map->camera.x = draw_pos.x - WINDOW_WIDTH / 2;
-	map->camera.y = draw_pos.y - WINDOW_HEIGHT / 2;*/
 
 	// 移動
 	pos.x += vec.x;
 	pos.y += vec.y;
+
+	if (!bIsUse)
+	{
+		//移動速度を徐々に減速
+		vec.x *= 0.9f;
+		vec.y *= 0.9f;
+		//一定速度以下になったら停止
+		if (abs(vec.x) < 0.1f)vec.x = 0;
+		if (abs(vec.y) < 0.1f)vec.y = 0;
+	}
+	
+	
 
 	// プレイヤーの位置を取得
 	Point playerPos{};
