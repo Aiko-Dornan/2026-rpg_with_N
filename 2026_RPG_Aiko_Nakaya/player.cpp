@@ -14,6 +14,12 @@ CPlayer::CPlayer(CMap* _map)
 	sprite.width = ImgWidth = 32;
 	sprite.height = ImgHeight = 32;
 
+	playerHP.img = Resource::item_img;
+	playerHP.cutX = 0;
+	playerHP.cutY = 0;
+	playerHP.width = ImgWidth = 32;
+	playerHP.height = ImgHeight = 32;
+
 	pos.x = WINDOW_WIDTH / 2;
 	pos.y = WINDOW_HEIGHT / 2 - 32;
 
@@ -243,10 +249,14 @@ void CPlayer::Draw()
 
 	sprite.Draw(draw_pos.x, draw_pos.y);
 
+	for (int i = 0; i < hp; i++)
+	{
+		playerHP.Draw((i * playerHP.width)+ playerHP.width, playerHP.height);
+	}
 
 
-	DrawFormatString(draw_pos.x, draw_pos.y, 0xfffff, "HP:%d", hp);
-	DrawFormatString(draw_pos.x+32, draw_pos.y, 0xfffff, "count:%d", nymph_count);
+	DrawFormatString(draw_pos.x, draw_pos.y, 0xfffff, "next:%d", next_level_exp);
+	DrawFormatString(draw_pos.x+32, draw_pos.y+32, 0xfffff, "count:%d", exp);
 	DrawFormatString(draw_pos.x-32, draw_pos.y-32, 0xfffff, "%lf,%lf", map->camera.x,map->camera.y);
 }
 
@@ -261,19 +271,6 @@ void CPlayer::Respawn()
 void CPlayer::DeleteAllEnemy(const ObjList& base)
 {
 	CDamageObj* enemy = nullptr;
-
-	/*for (int i = 0; i < base.size(); i++)
-	{
-		BaseVector* obj = base[i].get();
-
-		if (obj->ID == (int)ObjID::ENEMY)
-		{
-			enemy = dynamic_cast<CDamageObj*>(obj);
-			enemy->FLAG = false;
-			
-		}
-
-	}*/
 
 	for (const auto& e : base)
 	{
@@ -299,6 +296,19 @@ void CPlayer::DeleteAllEnemy(const ObjList& base)
 
 			}
 		}
+
+	}
+
+
+}
+
+void CPlayer::LevelUp()
+{
+	if (exp>=next_level_exp)
+	{
+		player_level++;
+
+		next_level_exp += trunc((float)next_level_exp * (1.15 + (float)next_level_exp * 0.05));
 
 	}
 

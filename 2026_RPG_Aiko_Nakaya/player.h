@@ -22,9 +22,14 @@ public:
 
 	//経験値
 	int exp{ 0 };
+	//次のレベルアップに必要な経験値
+	int next_level_exp{ 1 };
+	//プレイヤーのレベル
+	int player_level{ 1 };
 
 	//HP
 	int player_hp{5};
+	int player_get_heart{ 10 };
 	//矢所持数
 	int allow_count{ 500 };
 	//爆弾所持数
@@ -38,6 +43,11 @@ public:
 	//敵消去
 	void DeleteAllEnemy(const ObjList&);
 
+	void LevelUp();
+
+
 private:
 	Point stratPos{ 208,308 };
+
+	Sprite playerHP;
 };
